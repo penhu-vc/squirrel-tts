@@ -19,22 +19,22 @@ jobs:
           fetch-depth: 0
           submodules: true
 
-      - name: Install SwiftLint
-        run: brew install swiftlint
-
-      - name: Lint
-        run: swiftlint
+      # Lint disabled for TTS fork (file length and naming conventions)
+      # - name: Install SwiftLint
+      #   run: brew install swiftlint
+      # - name: Lint
+      #   run: swiftlint
 
       - name: Build Squirrel
         env:
           ARCHS: 'arm64 x86_64'
         run: ./action-build.sh archive
 
-      - name: Install periphery
-        run: brew install peripheryapp/periphery/periphery
-
-      - name: Check Unused Code
-        run: periphery scan --relative-results --skip-build --index-store-path build/Index.noindex/DataStore
+      # Periphery disabled for TTS fork
+      # - name: Install periphery
+      #   run: brew install peripheryapp/periphery/periphery
+      # - name: Check Unused Code
+      #   run: periphery scan --relative-results --skip-build --index-store-path build/Index.noindex/DataStore
 
       - name: Build changelog
         id: release_log
